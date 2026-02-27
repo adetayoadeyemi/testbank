@@ -1,8 +1,9 @@
-import { useActiveSessionStore } from "~/store/activeSession"
+import { useActiveSessionStore } from '~/stores/activeSession'
 
-
-export default defineNuxtRouteMiddleware((to, from) => {
+export default defineNuxtRouteMiddleware(() => {
   console.log("hello me")
   const activeSessionStore = useActiveSessionStore()
-  if(activeSessionStore.activeUser == null)return navigateTo("/login")
+  if (activeSessionStore.activeUser == null) {
+    return navigateTo('/login')
+  }
 })
